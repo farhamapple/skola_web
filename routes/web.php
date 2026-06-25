@@ -68,4 +68,12 @@ Route::prefix('subjects')
         Route::get('/{subject}/edit', App\Livewire\Subjects\SubjectsEdit::class)->name('subjects.edit')->middleware('can:subject-edit');
     });
 
+Route::prefix('enrollments')
+    ->middleware(['auth'])
+    ->group(function () {
+        Route::get('/', App\Livewire\Enrollments\EnrollmentIndex::class)->name('enrollments.index')->middleware('can:enrollment-list');
+        Route::get('/create', App\Livewire\Enrollments\EnrollmentCreate::class)->name('enrollments.create')->middleware('can:enrollment-create');
+        Route::get('/{enrollment}/edit', App\Livewire\Enrollments\EnrollmentEdit::class)->name('enrollments.edit')->middleware('can:enrollment-edit');
+    });
+
 require __DIR__.'/auth.php';
